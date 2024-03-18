@@ -22,6 +22,20 @@ Como retorno o usuário recebe algumas informações do seu perfil, além de um 
 }
 ```
 
+> Obs.: Apenas com a finalidade de facilitar o processo de testes, três usuários padrão são inserido automaticamante pelo sistema com os acessos listados abaixo. Lembrando que quando determinada funcionalidade é oferecida, por segurança, sugere-se que ao menos a senha do usuário seja alterada.
+
+> Administrador
+> - Email: admin@burgerroyale.com
+> - Senha: admin
+
+> Cliente
+> - Email: customer@burgerroyale.com
+> - Senha: customer
+
+> Funcionário
+> - Email: employee@burgerroyale.com
+> - Senha: employee
+
 ### Cadastro de cliente
 
 Um usuário anônimo pode realizar a criação de uma conta de cliente. Para isso ele deve informar o CPF, nome, email, senha e confirmação de senha. Seu perfil é automaticamente criado como cliente.
