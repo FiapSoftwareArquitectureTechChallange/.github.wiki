@@ -3,7 +3,7 @@ Importante mencionar que além de usuários não autenticados/anônimos, existem
 
 ## Gestão de produtos
 
-Existe a possibilidade listar, ver detalhes, cadastrar, editar ou excluir os produtos da aplicação. Estes endpoints são de uso de usuários autenticados que sejam funcionários ou administradores.
+Existe a possibilidade listar, ver detalhes, cadastrar, editar ou excluir os produtos da aplicação. Estes endpoints são de uso de usuários autenticados que sejam funcionários ou administradores, com exceção da listage de produtos que permite consulta anônima.
 
 ### Listar produtos
 
