@@ -77,23 +77,23 @@ Endpoint exlusivo para funcionários e administradores.
 
 ### Detalhes do pedido
 
+Endpoint exlusivo para usuários autenticados. Caso seja um cliente, ele terá acesso apenas se o pedido estiver vinculado ao seu usuário.
+
 `GET /api/Order/{orderId}`
 
 ### Excluir pedido
+
+Endpoint exlusivo para funcionários e administradores.
 
 `DELETE /api/Order/{orderId}`
 
 ### Listar pedidos
 
+Endpoint exlusivo para usuários autenticados. Caso seja um cliente, serão listados apenas os pedidos vinculados ao seu usuário.
+
 `GET /api/Order?orderStatus=2`
 
 Os pedidos podem ser filtrados por status (recebido, em preparação, pronto ou finalizado). Se nenhum status for informado, todos os pedidos são retornados.
-
-### Aprovar pedido
-
-Para aprovar o pedido é necessário informar o id do pedido que está sendo aprovado. Ao aprovar o pedido o seu status é alterado para Pagamento Aprovado.
-
-`POST /api/Order/{orderId}/approve`
 
 ***
 
