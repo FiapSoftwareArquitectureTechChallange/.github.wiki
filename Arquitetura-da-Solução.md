@@ -23,3 +23,15 @@ _Banco de dados BurgerRoyale_
 _Banco de dados da aplicação Lambda BurgerRoyale Auth_
 
 ![Banco de dados da aplicação Lambda BurgerRoyale Auth](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/1f57d381-fa54-4927-bc97-e6e2150bb1d9)
+
+## Arquitetura na AWS
+
+A figura abaixo demonstra a organização da arquitetura de nossa solução na AWS.
+* Uma Lambda Function destinado ao serviço de gestão de usuários e autenticação
+* Um EKS destinado ao serviço de API de gestão de produtos e pedidos da aplicação
+* Uma instância de SQL Server RDS utilizada tanto pela Lambda Function, como pelo EKS
+* Uma única VPC para comunicação dos recursos, estando ela alocada em uma única região
+* Um ECR para cada aplicação, responsável por armazenar as imagens Docker das aplicações
+* Um API Gateway servindo de trigger para a Lambda Function e uma para as rotas do EKS, servindo de porta de entrada para as aplicações clientes
+
+![Arquitetura AWS](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/eabc0acc-95df-4b4a-b1a2-c190ad2a697a)
