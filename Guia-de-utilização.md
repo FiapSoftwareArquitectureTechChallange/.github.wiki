@@ -59,3 +59,35 @@ Lembrando que possuímos duas aplicações:
 6. [Detalhes do pedido realizado](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#detalhes-do-pedido)
 
     a. Este endpoint pode ser utilizado para verificar o status do pedido
+
+# Fluxo funcionário/administrador
+
+## Autenticação
+
+1. [Realizar autenticação](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale-Auth#autentica%C3%A7%C3%A3o-de-usu%C3%A1rio)
+
+    a. Copiar o token retornado e passar como Authorization no header de todas as requisições seguintes
+
+## Gestão de pedidos
+
+2. [Listagem de todos pedidos](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#listar-pedidos)
+
+3. [Detalhes de pedido específico](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#detalhes-do-pedido)
+
+4. [Atualização de status do pedido](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#atualizar-status-do-pedido)
+
+    a. Atualizar o pedido para "Pagamento aprovado", status 1
+    
+    b. Atualizar o pedido para "Em preparação", status 2
+
+    c. Atualizar o pedido para "Pronto", status 3
+
+    d. Atualizar o pedido para "Finalizado/Entregue", status 4
+
+# Observações
+
+Para consultar a documentação completa das APIs, verificar as seguintes documentações:
+
+- [BurgerRoyale API](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale)
+
+- [BurgerRoyale Auth API](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale-Auth)
