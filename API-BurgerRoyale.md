@@ -1,1 +1,100 @@
-TBD
+Esta documentação tem como finalidade descrever os principais endpoints e sua utilização na solução da gestão de produtos e pedidos.
+Importante mencionar que além de usuários não autenticados/anônimos, existem 3 perfis que serão mencionados abaixo: cliente, funcionário e administrador.
+
+## Gestão de produtos
+
+Existe a possibilidade listar, ver detalhes, cadastrar, editar ou excluir os produtos da aplicação. Estes endpoints são de uso de usuários autenticados que sejam funcionários ou administradores.
+
+### Listar produtos
+
+`GET /api/Product?productCategory=1`
+
+Os produtos podem ser filtrados por categoria (lanche, acompanhamento, sobremesa ou bebida). Se nenhuma categoria for informada, todos produtos são retornados.
+
+### Cadastrar/editar produto
+
+`POST /api/Product`
+
+`PUT /api/Product/{productId}`
+
+```json
+{
+  "name": "<string>",
+  "category": 3,
+  "description": "<string>",
+  "price": "<double>",
+  "images": [
+    {
+      "title": "<string>",
+      "url": "<string>"
+    },
+    {
+      "title": "<string>",
+      "url": "<string>"
+    }
+  ]
+}
+```
+
+### Ver detalhes/excluir produto
+
+`GET /api/Product/{productId}`
+
+`DELETE /api/Product/{productId}`
+
+## Gestão de pedidos
+
+Existe a possibilidade listar, criar, atualizar status ou remover pedidos.
+
+### Criar pedido
+
+Para a criação de um pedido é opcional o usuário estar autenticado. Caso o usuário esteja autenticado, automáticamente é obtido o identificador do mesmo e vínculado ao pedido, possibilitando a consulta no histórico de seus pedidos. Caso contrário o pedido é realizado de maneira anônima. A realização de um pedido por usuário autenticado não exige que seja exclusivamente de cliente porque entende-se que qualquer pessoa poderia realizar um pedido, inclusive funcionários e administradores.
+
+A realização do pedido exige que sejam informados os produtos e a quantidade de cada produto desejado.
+
+`POST /api/Order`
+
+```json
+{
+  "orderProducts": [
+    {
+      "productId": "<uuid>",
+      "quantity": "<integer>"
+    },
+    {
+      "productId": "<uuid>",
+      "quantity": "<integer>"
+    }
+  ]
+}
+```
+
+### Atualizar status do pedido
+
+Endpoint exlusivo para funcionários e administradores.
+
+`PUT /api/Order/{orderId}?orderStatus=1`
+
+### Detalhes do pedido
+
+`GET /api/Order/{orderId}`
+
+### Excluir pedido
+
+`DELETE /api/Order/{orderId}`
+
+### Listar pedidos
+
+`GET /api/Order?orderStatus=2`
+
+Os pedidos podem ser filtrados por status (recebido, em preparação, pronto ou finalizado). Se nenhum status for informado, todos os pedidos são retornados.
+
+### Aprovar pedido
+
+Para aprovar o pedido é necessário informar o id do pedido que está sendo aprovado. Ao aprovar o pedido o seu status é alterado para Pagamento Aprovado.
+
+`POST /api/Order/{orderId}/approve`
+
+***
+
+Obs.: Sugerimos que, para verificar o payload completo a ser enviado em cada endpoint, assim como outros endpoints disponíveis, seja consultada a documentação do Swagger disponibilizada na API e/ou a collection do Postman disponibilizada no repositório.
