@@ -10,8 +10,6 @@ Além de usuários anônimos, existem 3 tipos de perfis:
 
 Um usuário com uma conta no sistema pode se autenticar utilizando o CPF ou o email, além da sua senha. Para utilizar o CPF, deve-se manter o campo email vazio. Caso deseje utilizar o email como método de autenticação, deve-se manter o campo CPF vazio.
 
-Como retorno o usuário recebe algumas informações do seu perfil, além de um token JWT que deve ser passado como Bearer Token no header das requisições de rotas autorizadas.
-
 `POST /api/Account/Login`
 
 ```json
@@ -21,6 +19,10 @@ Como retorno o usuário recebe algumas informações do seu perfil, além de um 
   "password": "<string>"
 }
 ```
+
+Como retorno o usuário recebe algumas informações do seu perfil, além de um token JWT que deve ser passado como Bearer Token no header das requisições de rotas autorizadas.
+
+![Bearer token](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/128ba8eb-73bd-493f-bbc5-555626d6a20b)
 
 > Obs.: Apenas com a finalidade de facilitar o processo de testes, três usuários padrão são inserido automaticamante pelo sistema com os acessos listados abaixo. Lembrando que quando determinada funcionalidade é oferecida, por segurança, sugere-se que ao menos a senha do usuário seja alterada.
 
