@@ -7,3 +7,19 @@ No serviço de autorização é possível o usuário realizar autenticação ou 
 
 Já a API de gestão de pedidos e produtos possibilita a realização de pedidos pelos clientes, estando eles autenticados ou não. Estando autenticado é possível o cliente acessar seu histórico de pedidos realizado.
 Além disso, a API possibilita a gestão de produtos e acompanhamento de pedidos pelos funcionários e administradores do sistema.
+
+## Banco de dados
+
+Dada a natureza do projeto, que envolve autenticação de usuário, seleção de produtos, processamento de pagamentos e rastreamento de status de pedidos, optamos por um banco de dados SQL, especificamente o SQL Server. As razões incluem:
+* Dados Estruturados: A aplicação lida com dados estruturados que se encaixam bem no modelo relacional.
+* Conformidade ACID: As transações financeiras envolvidas na aplicação, mesmo que utilizando uma API externa, requerem a confiabilidade e consistência fornecidas pela conformidade ACID.
+* Dados Relacionais: Os relacionamentos entre usuários, pedidos, produtos e status de pagamento são adequados ao modelo relacional.
+* Suporte nativo: Tanto o SQL Server quanto o .NET são desenvolvidos pela Microsoft, possuindo boa integração, incluindo o ORM Entity Framework.
+
+_Banco de dados BurgerRoyale_
+
+![Banco de dados BurgerRoyale](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/3d4eb1f8-fb4f-4550-a52e-8aee72325329)
+
+_Banco de dados da aplicação Lambda BurgerRoyale Auth_
+
+![Banco de dados da aplicação Lambda BurgerRoyale Auth](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/1f57d381-fa54-4927-bc97-e6e2150bb1d9)
