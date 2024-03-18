@@ -8,6 +8,8 @@ Lembrando que possuímos duas aplicações:
 
 ## Consulta de produtos
 
+> Aplicação: BurgerRoyale
+
 1. [Consulta de produtos disponíveis](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#listar-produtos)
     
     a. Os produtos podem ser filtrados por tipo
@@ -15,6 +17,8 @@ Lembrando que possuímos duas aplicações:
     b. Copiar o id dos produtos desejados no pedido
 
 ## Realização do pedido
+
+> Aplicação: BurgerRoyale
 
 2. [Realizar pedido](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#criar-pedido)
 
@@ -28,6 +32,8 @@ Lembrando que possuímos duas aplicações:
 
 ## Autenticação
 
+> Aplicação: BurgerRoyale Auth
+
 1. (Opcional) [Realizar cadastro](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale-Auth#cadastro-de-cliente)
 
 2. [Realizar autenticação](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale-Auth#autentica%C3%A7%C3%A3o-de-usu%C3%A1rio)
@@ -38,6 +44,8 @@ Lembrando que possuímos duas aplicações:
 
 ## Consulta de produtos
 
+> Aplicação: BurgerRoyale
+
 3. [Consulta de produtos disponíveis](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#listar-produtos)
     
     a. Os produtos podem ser filtrados por tipo
@@ -45,6 +53,8 @@ Lembrando que possuímos duas aplicações:
     b. Copiar o id dos produtos desejados no pedido
 
 ## Realização do pedido
+
+> Aplicação: BurgerRoyale
 
 4. [Realizar pedido](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#criar-pedido)
 
@@ -64,11 +74,15 @@ Lembrando que possuímos duas aplicações:
 
 ## Autenticação
 
+> Aplicação: BurgerRoyale Auth
+
 1. [Realizar autenticação](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale-Auth#autentica%C3%A7%C3%A3o-de-usu%C3%A1rio)
 
     a. Copiar o token retornado e passar como Authorization no header de todas as requisições seguintes
 
 ## Gestão de pedidos
+
+> Aplicação: BurgerRoyale
 
 2. [Listagem de todos pedidos](https://github.com/FiapSoftwareArquitectureTechChallange/.github/wiki/API-BurgerRoyale#listar-pedidos)
 
