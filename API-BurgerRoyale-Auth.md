@@ -4,11 +4,61 @@ Além de usuários anônimos, existem 3 tipos de perfis:
 * 1 - Cliente
 * 2 - Funcionário
 
+## Contas de usuário
+
+### Autenticação de usuário
+
+Um usuário com uma conta no sistema pode se autenticar utilizando o CPF ou o email, além da sua senha. Para utilizar o CPF, deve-se manter o campo email vazio. Caso deseje utilizar o email como método de autenticação, deve-se manter o campo CPF vazio.
+
+Como retorno o usuário recebe algumas informações do seu perfil, além de um token JWT que deve ser passado como Bearer Token no header das requisições de rotas autorizadas.
+
+`POST /api/Account/Login`
+
+```json
+{
+  "cpf": "<string>",
+  "email": "<string>",
+  "password": "<string>"
+}
+```
+
+### Cadastro de cliente
+
+Um usuário anônimo pode realizar a criação de uma conta de cliente. Para isso ele deve informar o CPF, nome, email, senha e confirmação de senha. Seu perfil é automaticamente criado como cliente.
+
+`POST /api/Account/Register`
+
+```json
+{
+  "cpf": "<string>",
+  "name": "<string>",
+  "email": "<string>",
+  "password": "<string>",
+  "passwordConfirmation": "<string>"
+}
+```
+
+### Atualização de conta
+
+Qualquer usuário autenticado pode realizar atualização do nome, email e senha da sua conta. Para isso deve passar as seguintes informações: nome, email, senha atual, nova senha e confirmação de nova senha.
+
+`PUT /api/Account/Update/{userId}`
+
+```json
+{
+  "name": "<string>",
+  "email": "<string>",
+  "currentPassword": "<string>",
+  "newPassword": "<string>",
+  "newPasswordConfirmation": "<string>"
+}
+```
+
 ## Gestão de usuários
 
 Estes endpoints são de uso exclusivo de administradores autenticados.
 
-### Cadastro de usuário
+### Criação de usuário
 
 O cadastro do cliente é realizado pelo endpoint de cadastro de usuário, informando o CPF, nome, email, senha e tipo do usuário. Esse endpoint é responsável pelo cadastro de qualquer tipo de usuário, não exclusivamente de clientes.
 
