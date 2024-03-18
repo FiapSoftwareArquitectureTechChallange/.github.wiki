@@ -113,3 +113,8 @@ Os usuários podem ser filtrados pelo tipo (admin, cliente ou funcionário). Se 
 
 `GET /api/User/{userId}`
 `DELETE /api/User/{userId}`
+
+
+***
+
+> Obs.: Sugerimos que, para verificar o payload completo a ser enviado em cada endpoint, assim como outros endpoints disponíveis, seja consultada a documentação do Swagger disponibilizada na API e/ou a collection do Postman disponibilizada no repositório.
