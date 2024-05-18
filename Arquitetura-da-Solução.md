@@ -27,11 +27,13 @@ _Banco de dados da aplicação Lambda BurgerRoyale Auth_
 ## Arquitetura na AWS
 
 A figura abaixo demonstra a organização da arquitetura de nossa solução na AWS.
-* Uma Lambda Function destinado ao serviço de gestão de usuários e autenticação
-* Um EKS destinado ao serviço de API de gestão de produtos e pedidos da aplicação
-* Uma instância de SQL Server RDS utilizada tanto pela Lambda Function, como pelo EKS
-* Uma única VPC para comunicação dos recursos, estando ela alocada em uma única região
-* Um ECR para cada aplicação, responsável por armazenar as imagens Docker das aplicações
-* Um API Gateway servindo de trigger para a Lambda Function e uma para as rotas do EKS, servindo de porta de entrada para as aplicações clientes
+* Uma Lambda Function destinado ao serviço de gestão de usuários e autenticação (BurgerRoyale.Auth). Utiliza um RDS SQL Server para armazenamento de dados.
+* Um EKS destinado ao serviço de API de gestão de produtos e pedidos da aplicação (BurgerRoyale.Orders). Utiliza um RDS SQL Server para armazenamento de dados.
+* Um EKS destinado ao serviço de gestão de pagamento dos pedidos (BurgerRoyale.Payment). Utiliza um banco de dados MongoDB.
+* Um EKS destinado ao serviço de gestão de pedidos na cozinha (BurgerRoyale.Kitchen). Utiliza um banco de dados MongoDB.
+* Os bancos de dados SQL Server foram criados em uma mesma instância do AWS RDS SQL Server.
+* Os bancos de dados NoSQL Mongo permancem em um mesmo cluster criado no serviço MongoDB Atlas.
+* A comunicação entre os serviços de pedidos, pagamento e de cozinha é realizada de maneira assíncrona utilizando o serviço AWS SQS para envio de mensagens em filas.
 
-![Arquitetura AWS](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/eabc0acc-95df-4b4a-b1a2-c190ad2a697a)
+![Arquitetura AWS](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/55dfc4f2-fb61-42de-a41b-8f73dd493708)
+
