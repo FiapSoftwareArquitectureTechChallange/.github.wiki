@@ -1,5 +1,8 @@
 Esta documentação tem como finalidade descrever os principais endpoints e sua utilização na solução da gestão de produtos e pedidos.
 Importante mencionar que além de usuários não autenticados/anônimos, existem 3 perfis que serão mencionados abaixo: cliente, funcionário e administrador.
+O serviço é composto por uma API e por serviços de background para consumo de mensagens.
+
+# API
 
 ## Gestão de produtos
 
@@ -51,6 +54,7 @@ Existe a possibilidade listar, criar, atualizar status ou remover pedidos.
 Para a criação de um pedido é opcional o usuário estar autenticado. Caso o usuário esteja autenticado, automáticamente é obtido o identificador do mesmo e vínculado ao pedido, possibilitando a consulta no histórico de seus pedidos. Caso contrário o pedido é realizado de maneira anônima. A realização de um pedido por usuário autenticado não exige que seja exclusivamente de cliente porque entende-se que qualquer pessoa poderia realizar um pedido, inclusive funcionários e administradores.
 
 A realização do pedido exige que sejam informados os produtos e a quantidade de cada produto desejado.
+Após realizado o pedido, uma mensagem com solicitação de pagamento do pedido, contendo o ID do Pedido, valor e ID do usuário, é enviado para fila de processamento de pagamento.
 
 `POST /api/Order`
 
@@ -98,3 +102,9 @@ Os pedidos podem ser filtrados por status (recebido, em preparação, pronto ou 
 ***
 
 > Obs.: Sugerimos que, para verificar o payload completo a ser enviado em cada endpoint, assim como outros endpoints disponíveis, seja consultada a documentação do Swagger disponibilizada na API e/ou a collection do Postman disponibilizada no repositório.
+
+# Serviços de Background
+
+## TBD Pagamento realizado
+
+## TBD Pedido pronto
