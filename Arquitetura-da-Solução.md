@@ -35,5 +35,6 @@ A figura abaixo demonstra a organização da arquitetura de nossa solução na A
 * Os bancos de dados NoSQL Mongo permancem em um mesmo cluster criado no serviço MongoDB Atlas.
 * A comunicação entre os serviços de pedidos, pagamento e de cozinha é realizada de maneira assíncrona utilizando o serviço AWS SQS para envio de mensagens em filas.
 
-![Arquitetura AWS](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/55dfc4f2-fb61-42de-a41b-8f73dd493708)
+![Arquitetura AWS](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/39c748ca-8a82-43af-af4d-b8ea629c7803)
+
 
