@@ -1,12 +1,12 @@
 ## Descrição
 
-Nosso projeto é composto de uma API representando o serviço de gestão da lanchonete utilizando banco de dados SQL Server.
-Além de um serviço de autorização responsável pela gestão e autenticação de usuários, também utilizando banco de dados SQL Server.
+Nosso projeto é composto de uma API representando o serviço de gestão da lanchonete utilizando banco de dados SQL Server, um serviço de autorização responsável pela gestão e autenticação de usuários, também utilizando banco de dados SQL Server, além de dois serviços utilizando banco de dados NoSQL MongoDB para gestão de pagamentos e preparo de pedidos.
 
 No serviço de autorização é possível o usuário realizar autenticação ou um cliente realizar seu próprio cadastro. Além dos administradores da aplicação realizarem a gestão geral dos usuários.
 
 Já a API de gestão de pedidos e produtos possibilita a realização de pedidos pelos clientes, estando eles autenticados ou não. Estando autenticado é possível o cliente acessar seu histórico de pedidos realizado.
 Além disso, a API possibilita a gestão de produtos e acompanhamento de pedidos pelos funcionários e administradores do sistema.
+Após o pedido realizado, uma solicitação de pagamento é enviada ao serviço de pagamentos via mensageria e, após realizado o pagamento, o preparo é solicitado ao serviço de preparo. Toda a comunicação entre os serviços é realizado de maneira assíncrona utilizando AWS SQS para envio de mensagens.
 
 ## Banco de dados
 
@@ -23,6 +23,10 @@ _Banco de dados BurgerRoyale_
 _Banco de dados da aplicação Lambda BurgerRoyale Auth_
 
 ![Banco de dados da aplicação Lambda BurgerRoyale Auth](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/1f57d381-fa54-4927-bc97-e6e2150bb1d9)
+
+_Banco de dados da aplicação BurgerRoyale Payment e Kitchen_
+
+Para os serviços de pagamentos e de preparo, optou-se pela utilização do banco de dados não relacional baseado em documentos MongoDB, pela simplicidade da aplicação frente a necessidade dos serviços, que é de apenas armazenar o status atual dos pedidos e informações relevantes para cada etapa, visto que toda as informações dos pedidos já é armazenado no banco de dados SQL Server do serviço de pedido. Os bancos de dados são estruturados em bases isoladas para cada serviço, ambos rodando no mesmo cluster. Cada banco de dados é composto apenas de uma collection.
 
 ## Arquitetura na AWS
 
