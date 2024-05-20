@@ -105,6 +105,23 @@ Os pedidos podem ser filtrados por status (recebido, em preparação, pronto ou 
 
 # Serviços de Background
 
-## TBD Pagamento realizado
+## Pagamento realizado
 
-## TBD Pedido pronto
+Serviço responsável por consumir mensagem de resposta do serviço de processamento de pagamentos. A mensagem recebida indica o ID do pedido a ser atualizado e se o processamento foi processado com sucesso ou não. Se o pagamento tiver sido processado com sucesso, uma solicitação de preparo do pedido é enviado via mensageria. Caso contrário, apenas o status do pedido é alterado para pagamento reprovado.
+
+```json
+{
+  "OrderId": "<guid>",
+  "ProcessedSuccessfully": "<boolean>"
+}
+```
+
+## Pedido pronto
+
+Serviço responsável por consumir mensagem de resposta do serviço de processamento de preparo de pedidos. A mensagem recebida indica o ID do pedido a ser atualizado para o status "pronto".
+
+```json
+{
+  "OrderId": "<guid>"
+}
+```
