@@ -36,7 +36,7 @@ Existe a possibilidade listar, atualiza ou adicionar uma solicitação de pedido
 
 `GET /api/order`
 
-### Realizar solicitação de pagamento
+### Realizar solicitação de preparo
 
 `POST /api/order`
 
