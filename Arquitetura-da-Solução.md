@@ -8,7 +8,7 @@ Já a API de gestão de pedidos e produtos possibilita a realização de pedidos
 Além disso, a API possibilita a gestão de produtos e acompanhamento de pedidos pelos funcionários e administradores do sistema.
 Após o pedido realizado, uma solicitação de pagamento é enviada ao serviço de pagamentos via mensageria e, após realizado o pagamento, o preparo é solicitado ao serviço de preparo. Toda a comunicação entre os serviços é realizado de maneira assíncrona utilizando AWS SQS para envio de mensagens.
 
-## SAGA Pattern
+## SAGA Pattern baseada em coreografia
 
 Pelo fato de nossa aplicação ser dividido em distintos serviços, cada qual com uma responsabilidade dentro do ciclo de vida de um pedido da lanchonete, foi utilizado o padrão arquitetural SAGA para realizar a execução dos passos na sequência correta. Para a definição do tipo de SAGA a ser utilizada, levou-se em consideração os seguintes fatores:
 
@@ -27,7 +27,7 @@ Abaixo podem ser verificados os digramas de sequência do padrão SAGA nos dois 
 
 ![SAGA_Diagrama_Sequencia_Falha](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/76555525-62dd-4afb-ab05-2feaf8cf7dff)
 
-
+> Obs.: As setas tracejadas entre os serviços representam a comunicação assíncrona realizada através de mensageria.
 
 ## Banco de dados
 
