@@ -8,6 +8,27 @@ Já a API de gestão de pedidos e produtos possibilita a realização de pedidos
 Além disso, a API possibilita a gestão de produtos e acompanhamento de pedidos pelos funcionários e administradores do sistema.
 Após o pedido realizado, uma solicitação de pagamento é enviada ao serviço de pagamentos via mensageria e, após realizado o pagamento, o preparo é solicitado ao serviço de preparo. Toda a comunicação entre os serviços é realizado de maneira assíncrona utilizando AWS SQS para envio de mensagens.
 
+## SAGA Pattern
+
+Pelo fato de nossa aplicação ser dividido em distintos serviços, cada qual com uma responsabilidade dentro do ciclo de vida de um pedido da lanchonete, foi utilizado o padrão arquitetural SAGA para realizar a execução dos passos na sequência correta. Para a definição do tipo de SAGA a ser utilizada, levou-se em consideração os seguintes fatores:
+
+1. Cada microserviço possui suas responsabilidades bem definidas e com baixa complexidade, com fluxo de entrada e saída de dados bem definido.
+2. A comunicação entre os microserviços é realizado com mensageria e de maneira assíncrona, isso gera um fraco acoplamento entre os serviços, sendo necessário apenas a definição do contrato a ser enviado/recebido pelos serviços.
+
+Tendo em vista esses pontos e pensando na organização das atividades dos time, entendeu-se a possibilidade de optarmos pela **SAGA baseada em coreografia**. Dessa forma foi possível atuar no desenvolvimento dos microserviços de maneira paralela, sem gerar grandes complexidades para o produto como um todo.
+
+Abaixo podem ser verificados os digramas de sequência do padrão SAGA nos dois fluxos principais da aplicação: o fluxo de sucesso, desde a realização do pedido até a comunicação da finalização de sua produção, e outro com problema/falha na realização do pagamento.
+
+### Cenário de sucesso
+
+![SAGA_Diagrama_Sequencia_Sucesso](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/542630b3-8361-4d7c-8175-684c321d9c36)
+
+### Cenário de falha no pagamento
+
+![SAGA_Diagrama_Sequencia_Falha](https://github.com/FiapSoftwareArquitectureTechChallange/.github/assets/15067098/76555525-62dd-4afb-ab05-2feaf8cf7dff)
+
+
+
 ## Banco de dados
 
 Dada a natureza do projeto, que envolve autenticação de usuário, seleção de produtos, processamento de pagamentos e rastreamento de status de pedidos, optamos por um banco de dados SQL, especificamente o SQL Server. As razões incluem:
