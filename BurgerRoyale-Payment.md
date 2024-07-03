@@ -47,6 +47,12 @@ Existe a possibilidade listar, ver detalhes, solicitar ou efetuar um pagamento d
 
 Atualiza a solicitação de pagemento e notifica, via mensageria, a efetivação com sucesso do pagamento do pedido, possibilitando a sequência no processo de preparo.
 
+### Rejeitar pagamento
+
+`POST /api/payments/{paymentId}/reject`
+
+Atualiza a solicitação de pagemento e notifica, via mensageria, a rejeijão do pagamento do pedido, não seguindo com a sequência do preparo.
+
 ***
 
 > Obs.: Sugerimos que, para verificar o payload completo a ser enviado em cada endpoint, assim como outros endpoints disponíveis, seja consultada a documentação do Swagger disponibilizada na API e/ou a collection do Postman disponibilizada no repositório.
